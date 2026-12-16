@@ -1,46 +1,118 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Container from '../Componets/Container'
 import Flex from '../Componets/Flex'
 import Image from '../Componets/Image'
 import signUp from '../assets/signUp.png'
 import Button from '../Componets/Button'
 import { FcGoogle } from "react-icons/fc";
+import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+import { ToastContainer, toast } from 'react-toastify';
+import { Link } from 'react-router-dom'
 const SignUp = () => {
-  return (
-   <section className='py-[150px]' >
-    <Container>
-      <Flex className={`gap-[60px]`} >
-        <div className='w-1/2  ' >
-        
-        <Image src={signUp} />
-        </div>
-        <div className='w-1/2  ' >
-         <h2 className='text-[36px] text-black font-medium ' >Create an account</h2>
-         <p className='leading-[24px] text-[16px] text-black mb-3 ' >Enter your details below</p>
-         <Flex className={`flex-col items-start justify-start `} >
- <form  className='flex flex-col gap-y-[50px] w-1/2 ' >
-            <label htmlFor="">
-              <input type="text" className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)]'  placeholder='Name' />
-            </label>
-            <label>
-              <input type="text"  className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Email or Phone Number' />
-            </label>
-            <label>
-              <input type="text"  className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Password' />
-            </label>
-          </form>
-         </Flex>
-         <Button  className={`py-[20px] px-[122px] my-4 `} title={`Create Account`} />
-         {/* <Button  className={`py-[20px] px-[110px] my-4   !text-red-800 `} title={`Sign up with Google`} icon={<FcGoogle />}/> */}
-             <button className='w-[350px] cursor-pointer py-4 flex items-center justify-center gap-x-4 border border-[rgba(0,0,0,0.40)] rounded-md transition hover:bg-gray-50'  >
-                  <FcGoogle />
-                  <p className='text-4 font-poppins font-normal leading-6' >Sign up with Google</p>
-                </button>
-        </div>
-      </Flex>
-    </Container>
+  let [email, setEmail] = useState()
+  let [password, setPassword] = useState()
+  let [name, setName] = useState()
+  let handleSignUp = () => {
+    // console.log("clicked");
+    // console.log(name);
+    // console.log(email);
+    // console.log(password);
+    const auth = getAuth();
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        toast.success("Regestration successfull");
 
-   </section>
+
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(errorCode);
+        console.log(errorMessage);
+        if (errorCode.includes("auth/weak-password")) {
+          toast.error("weak Password")
+        }
+        if(errorCode.includes("auth/email-already-in-use")) {
+          toast.error("Email Already In Use")
+        }
+      });
+
+
+
+    
+
+  }
+  let handleEmail = (e) => {
+    setEmail(e.target.value);
+
+  }
+  let handleName = (e) => {
+    setName(e.target.value);
+
+  }
+  let handlePassword = (e) => {
+    setPassword(e.target.value);
+
+  }
+  return (
+    <section className='py-[150px]' >
+      <Container>
+        <Flex className={`gap-[60px]`} >
+          <div className='w-1/2  ' >
+
+            <Image src={signUp} />
+          </div>
+          <div className='w-1/2  ' >
+            <h2 className='text-[36px] text-black font-medium ' >Create an account</h2>
+            <p className='leading-[24px] text-[16px] text-black mb-3 ' >Enter your details below</p>
+            <Flex className={`flex-col items-start justify-start `} >
+              <form className='flex flex-col gap-y-[50px] w-1/2 ' >
+                <label htmlFor="">
+                  <input onChange={handleName} type="text" className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)]' placeholder='Name' />
+                </label>
+                <label>
+                  <input onChange={handleEmail} type="text" className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Email or Phone Number' />
+                </label>
+                <label>
+                  <input onChange={handlePassword} type="text" className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Password' />
+                </label>
+              </form>
+            </Flex>
+            <Button onclick={handleSignUp} className={`py-[20px] px-[122px] my-4 `} title={`Create Account`} />
+            {/* <Button  className={`py-[20px] px-[110px] my-4   !text-red-800 `} title={`Sign up with Google`} icon={<FcGoogle />}/> */}
+            <button className='w-[350px] cursor-pointer py-4 flex items-center justify-center gap-x-4 border border-[rgba(0,0,0,0.40)] rounded-md transition hover:bg-gray-50'  >
+              <FcGoogle />
+              <p className='text-4 font-poppins font-normal leading-6' >Sign up with Google</p>
+            </button>
+
+
+             <Flex className={`  ml-10 gap-x-2 mt-8`} >
+                <p className='text-poppins font-normal  text-[rgba(0,0,0,1)] text-4  text-center ' >Already have account?</p>
+                <Link to='/Login' >
+                  <p href="" className='text-poppins font-medium  text-4  text-black underline' >Log in</p>
+                </Link>
+              </Flex>
+           
+          </div>
+        </Flex>
+        
+
+             
+      </Container>
+     <ToastContainer
+          position="top-center"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick={false}
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+
+        />
+    </section>
   )
 }
 

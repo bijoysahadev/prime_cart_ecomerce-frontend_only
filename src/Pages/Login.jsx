@@ -1,10 +1,47 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Container from '../Componets/Container'
 import Flex from '../Componets/Flex'
 import Login2 from '../assets/Login.png'
 import Image from '../Componets/Image'
 import Button from '../Componets/Button'
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { ToastContainer, toast } from 'react-toastify';
 const Login = () => {
+  let[email,setEmail]=useState()
+  let[password,setPassword]=useState()
+  let handleEmail=(e)=>{
+    setEmail(e.target.value)
+  }
+  let handlePassword=(e)=>{
+setPassword(e.target.value)
+
+  }
+  let handleLogin=()=>{
+    const auth = getAuth();
+signInWithEmailAndPassword(auth, email, password)
+  .then((userCredential) => {
+    toast.success("Login Successfull")
+    console.log("login succesfully");
+    
+
+  })
+  .catch((error) => {
+    const errorCode = error.code;
+    const errorMessage = error.message;
+    console.log(errorCode);
+    console.log(errorMessage);
+    if(errorCode.includes("auth/invalid-credential")) {
+      toast.error("auth/invalid-credential")
+    }
+    
+  });
+ 
+
+
+
+
+    
+  }
   return (
     <section className='py-[150px]' >
       <Container>
@@ -19,13 +56,13 @@ const Login = () => {
           
           <form className='flex flex-col gap-y-[40px]'  >
             <label htmlFor="">
-              <input type="text" className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)]'  placeholder='Email Or Phone Number Please' />
+              <input  onChange={handleEmail} type="text" className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)]'  placeholder='Email Or Phone Number Please' />
             </label>
             <label>
-              <input type="text"  className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Enter Your Password' />
+              <input  onChange={handlePassword} type="text"  className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Enter Your Password' />
             </label>
           </form>
-       <Button title={`Login`}  className={`!py-[20px]`} />
+       <Button onclick={handleLogin} title={`Login`}  className={`!py-[20px]`} />
        <Button title={`Forget Password`}  className={`!py-[20px]`} />
         </Flex>
           
@@ -33,6 +70,19 @@ const Login = () => {
           </div>
         </Flex>
       </Container>
+     <ToastContainer
+              position="top-center"
+              autoClose={5000}
+              hideProgressBar={false}
+              newestOnTop={false}
+              closeOnClick={false}
+              rtl={false}
+              pauseOnFocusLoss
+              draggable
+              pauseOnHover
+              theme="light"
+    
+            />j
     </section>
   )
 }
