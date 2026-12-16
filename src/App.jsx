@@ -1,10 +1,26 @@
 import React from 'react'
 import Home from './Pages/Home'
-
+import { Route, Routes } from 'react-router-dom'
+import Products from './Pages/Products'
+import AboutUs from './Pages/AboutUs'
+import ContactUs from './Pages/ContactUs'
+import Login from './Pages/Login'
+import SignUp from './Pages/SignUp'
+import RootLayout from './Layout/RootLayout'
 const App = () => {
   return (
     <div className='' >
-      <Home/>
+      {/* <Home/> */}
+      <Routes>
+    <Route path='/' element={<RootLayout/>} >
+          <Route  path='/home' element={<Home/>} />
+        <Route  path='/product' element={<Products/>} />
+        <Route  path='/about' element={<AboutUs/>} />
+        <Route  path='/contact' element={<ContactUs/>} />
+        <Route  path='/login' element={<Login/>} />
+        <Route  path='/sign' element={<SignUp/>} />
+    </Route>
+      </Routes>
     </div>
   )
 }

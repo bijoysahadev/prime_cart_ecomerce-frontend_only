@@ -7,10 +7,10 @@ import Footer from '../Componets/Footer'
 const Home = () => {
   return (
     <div>
-        <Navbar/>
+       
     <Hero/>
     <Products/>
-    <Footer/>
+   
     </div>
   )
 }
