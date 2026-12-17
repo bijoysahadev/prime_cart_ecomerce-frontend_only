@@ -10,7 +10,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import { Link, useNavigate } from 'react-router-dom'
 import { FaRegEye } from "react-icons/fa";
 import { FaRegEyeSlash } from "react-icons/fa";
-import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { signInWithPopup, GoogleAuthProvider,sendEmailVerification } from "firebase/auth";
 const SignUp = () => {
   const auth = getAuth()
   
@@ -30,10 +30,7 @@ const provider = new GoogleAuthProvider();
     setEye(!eye)
   }
   let handleSignUp = () => {
-    // console.log("clicked");
-    // console.log(name);
-    // console.log(email);
-    // console.log(password);
+  
     if (!name) {
       setNameerror("Please Enter Your Name")
     }
@@ -52,14 +49,22 @@ const provider = new GoogleAuthProvider();
         setPassworderror("Please Enter A Strong Password")
       }
       if (name && email && password && emailRegex.test(email) && passwordRegex.test(password)) {
+
+        // 
         if (loading) return
         setLoading(true)
 
         const auth = getAuth();
         createUserWithEmailAndPassword(auth, email, password)
           .then((userCredential) => {
-            toast.success("Regestration successfull");
-            navigate('/login')
+            // console.log(userCredential);
+            sendEmailVerification(auth.currentUser)
+  .then(() => {
+    toast.success("Regestration successfull");
+  });
+            
+           
+            // navigate('/login')
 
 
           })
@@ -79,6 +84,8 @@ const provider = new GoogleAuthProvider();
             setLoading(false)          // runs on both success and error
           });
 
+
+          // 
       }
     }
 
