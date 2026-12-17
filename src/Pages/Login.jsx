@@ -8,12 +8,14 @@ import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { ToastContainer, toast } from 'react-toastify';
 import { FaRegEye } from "react-icons/fa";
 import { FaRegEyeSlash } from "react-icons/fa";
+import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
   let[email,setEmail]=useState()
   let[password,setPassword]=useState()
     let [loading, setLoading] = useState(false)
     let[eye,setEye]=useState(false)
+    let navigate=useNavigate()
   let handleEmail=(e)=>{
     setEmail(e.target.value)
   }
@@ -31,6 +33,8 @@ setPassword(e.target.value)
 signInWithEmailAndPassword(auth, email, password)
   .then((userCredential) => {
     toast.success("Login Successfull")
+     navigate("/")
+
     // console.log("login succesfully");
     
 
