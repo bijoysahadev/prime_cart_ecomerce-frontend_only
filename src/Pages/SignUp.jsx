@@ -8,11 +8,17 @@ import { FcGoogle } from "react-icons/fc";
 import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
 import { ToastContainer, toast } from 'react-toastify';
 import { Link } from 'react-router-dom'
+import { FaRegEye } from "react-icons/fa";
+import { FaRegEyeSlash } from "react-icons/fa";
 const SignUp = () => {
   let [email, setEmail] = useState()
   let [password, setPassword] = useState()
   let [name, setName] = useState()
   let [loading, setLoading] = useState(false)
+  let[eye,setEye]=useState(false)
+  let handleEye=()=>{
+setEye(!eye)
+  }
   let handleSignUp = () => {
     // console.log("clicked");
     // console.log(name);
@@ -81,7 +87,15 @@ const SignUp = () => {
                   <input onChange={handleEmail} type="text" className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Email or Phone Number' />
                 </label>
                 <label>
-                  <input onChange={handlePassword} type="text" className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Password' />
+                 <div className='relative' > <input onChange={handlePassword} type={eye?"text":"password"} className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Password' />
+                            <div  onClick={handleEye} className='absolute top-1/2 -translate-y-1/2 right-0 ' >
+
+{
+  eye ?<FaRegEye />  :<FaRegEyeSlash /> 
+}
+                 </div>
+                 </div>
+      
                 </label>
               </form>
             </Flex>

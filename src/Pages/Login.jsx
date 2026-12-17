@@ -6,10 +6,14 @@ import Image from '../Componets/Image'
 import Button from '../Componets/Button'
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { ToastContainer, toast } from 'react-toastify';
+import { FaRegEye } from "react-icons/fa";
+import { FaRegEyeSlash } from "react-icons/fa";
+
 const Login = () => {
   let[email,setEmail]=useState()
   let[password,setPassword]=useState()
     let [loading, setLoading] = useState(false)
+    let[eye,setEye]=useState(false)
   let handleEmail=(e)=>{
     setEmail(e.target.value)
   }
@@ -17,6 +21,9 @@ const Login = () => {
 setPassword(e.target.value)
 
   }
+  let handleEye=()=>{
+  setEye(!eye)
+}
   let handleLogin=()=>{
   if(loading) return
   setLoading(true)
@@ -64,7 +71,20 @@ signInWithEmailAndPassword(auth, email, password)
               <input  onChange={handleEmail} type="text" className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)]'  placeholder='Email Or Phone Number Please' />
             </label>
             <label>
-              <input  onChange={handlePassword} type="text"  className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Enter Your Password' />
+            <div className='relative' >
+                <input  onChange={handlePassword} type={eye?"text":"password"}  className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)]  ' placeholder='Enter Your Password'  />
+                <div  onClick={handleEye} className='absolute top-1/2 -translate-y-1/2 right-0 ' >
+
+                {
+                  eye  ?   <FaRegEye />   : <FaRegEyeSlash /> 
+                }
+            
+
+</div>
+            </div>
+
+
+
             </label>
           </form>
       
@@ -94,7 +114,7 @@ signInWithEmailAndPassword(auth, email, password)
               pauseOnHover
               theme="light"
     
-            />j
+            />
     </section>
   )
 }
