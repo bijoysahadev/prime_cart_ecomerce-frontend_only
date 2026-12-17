@@ -12,12 +12,16 @@ const SignUp = () => {
   let [email, setEmail] = useState()
   let [password, setPassword] = useState()
   let [name, setName] = useState()
+  let [loading, setLoading] = useState(false)
   let handleSignUp = () => {
     // console.log("clicked");
     // console.log(name);
     // console.log(email);
     // console.log(password);
-    const auth = getAuth();
+  if(loading) return 
+  setLoading(true)
+    
+  const auth = getAuth();
     createUserWithEmailAndPassword(auth, email, password)
       .then((userCredential) => {
         toast.success("Regestration successfull");
@@ -35,7 +39,10 @@ const SignUp = () => {
         if(errorCode.includes("auth/email-already-in-use")) {
           toast.error("Email Already In Use")
         }
-      });
+      })
+      .finally(() => {
+      setLoading(false)          // runs on both success and error
+    });
 
 
 
@@ -78,7 +85,13 @@ const SignUp = () => {
                 </label>
               </form>
             </Flex>
-            <Button onclick={handleSignUp} className={`py-[20px] px-[122px] my-4 `} title={`Create Account`} />
+           {loading ? (
+  <div className='py-[20px] px-[122px] my-4 w-[350px] flex items-center justify-center'>
+    <div className='w-7 h-7 border-4 border-gray-300 border-t-black rounded-full animate-spin'></div>
+  </div>
+) : (
+  <Button onclick={handleSignUp} className={`py-[20px] px-[122px] my-4`} title={`Create Account`} />
+)}
             {/* <Button  className={`py-[20px] px-[110px] my-4   !text-red-800 `} title={`Sign up with Google`} icon={<FcGoogle />}/> */}
             <button className='w-[350px] cursor-pointer py-4 flex items-center justify-center gap-x-4 border border-[rgba(0,0,0,0.40)] rounded-md transition hover:bg-gray-50'  >
               <FcGoogle />

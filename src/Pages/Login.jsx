@@ -9,6 +9,7 @@ import { ToastContainer, toast } from 'react-toastify';
 const Login = () => {
   let[email,setEmail]=useState()
   let[password,setPassword]=useState()
+    let [loading, setLoading] = useState(false)
   let handleEmail=(e)=>{
     setEmail(e.target.value)
   }
@@ -17,11 +18,13 @@ setPassword(e.target.value)
 
   }
   let handleLogin=()=>{
+  if(loading) return
+  setLoading(true)
     const auth = getAuth();
 signInWithEmailAndPassword(auth, email, password)
   .then((userCredential) => {
     toast.success("Login Successfull")
-    console.log("login succesfully");
+    // console.log("login succesfully");
     
 
   })
@@ -34,7 +37,9 @@ signInWithEmailAndPassword(auth, email, password)
       toast.error("auth/invalid-credential")
     }
     
-  });
+  }).finally(()=>{
+    setLoading(false)
+  })
  
 
 
@@ -62,7 +67,14 @@ signInWithEmailAndPassword(auth, email, password)
               <input  onChange={handlePassword} type="text"  className='w-full outline-0 border-b-2 border-[rgba(0,0,0,0.10)] ' placeholder='Enter Your Password' />
             </label>
           </form>
-       <Button onclick={handleLogin} title={`Login`}  className={`!py-[20px]`} />
+      
+                  {loading ? (
+  <div className='py-[20px] px-[122px] my-4 w-[350px] flex items-center justify-center'>
+    <div className='w-7 h-7 border-4 border-gray-300 border-t-black rounded-full animate-spin'></div>
+  </div>
+) : (
+<Button onclick={handleLogin} title={`Login`}  className={`!py-[20px]`} />
+)}
        <Button title={`Forget Password`}  className={`!py-[20px]`} />
         </Flex>
           
