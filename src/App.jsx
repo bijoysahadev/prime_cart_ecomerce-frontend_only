@@ -7,6 +7,7 @@ import ContactUs from './Pages/ContactUs'
 import Login from './Pages/Login'
 import SignUp from './Pages/SignUp'
 import RootLayout from './Layout/RootLayout'
+import ErrorPPage from './Pages/ErrorPPage'
 const App = () => {
   return (
     <div className='' >
@@ -19,6 +20,7 @@ const App = () => {
         <Route  path='/contact' element={<ContactUs/>} />
         <Route  path='/login' element={<Login/>} />
         <Route  path='/sign' element={<SignUp/>} />
+        <Route  path='/*' element={<ErrorPPage/>} />
     </Route>
       </Routes>
     </div>
