@@ -6,11 +6,11 @@ import { FaRegEye } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
 import Flex from './Flex';
 
-const Card = () => {
+const Card = ({badge,image,sellprice,regularprice,title}) => {
     return (
         <div className=' w-[270px]  group  bg-[#F5F5F5] ' >
             <div className=' overflow-hidden rounded-[4px]  relative flex items-center justify-center w-[270px] h-[250px] ' >
-                <Image src={card1} />
+                <Image src={image} />
                 <p className='absolute top-4 left-4 bg-green-800 py-1 px-3 rounded-[4px] text-white text-xs ' >-40%</p>
                 <li className=' absolute top-5 right-3 list-none bg-white w-[34px] h-[34px] rounded-full flex items-center justify-center' ><CiHeart className='text-base' /></li>
                 <li className=' absolute top-15 right-3 list-none bg-white w-[40px] h-[40px] rounded-full flex items-center justify-center' ><FaRegEye className='text-base' /></li>
@@ -21,8 +21,8 @@ const Card = () => {
             </div>
             <div className='-[270px] ' >
                 <div>
-                    <h3 className=' text-black text-base font-medium' >HAVIT HV-G92 Gamepad</h3>
-                    <p className=' text-green-800 text-base font-medium' >$120 <del className='text-green-800'><span className='text-black' >$160</span></del> </p>
+                    <h3 className=' text-black text-base font-medium' >{title}</h3>
+                    <p className=' text-green-800 text-base font-medium' >${regularprice} <del className='text-green-800'><span className='text-black' >${sellprice}</span></del> </p>
 
                     <Flex className={`items-center gap-3 `} >
                         <ul className='text-yellow-500 flex items-center justify-start list-none text-sm gap-2 ' >
