@@ -6,7 +6,7 @@ import { FaRegEye } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
 import Flex from './Flex';
 
-const Card = ({badge,image,sellprice,regularprice,title}) => {
+const Card = ({badge,image,sellprice,regularprice,title,rating}) => {
     return (
         <div className=' w-[270px]  group  bg-[#F5F5F5] ' >
             <div className=' overflow-hidden rounded-[4px]  relative flex items-center justify-center w-[270px] h-[250px] ' >
@@ -33,7 +33,7 @@ const Card = ({badge,image,sellprice,regularprice,title}) => {
                             <li className='text-black text-[14px] text-xs font-normal ' ><FaStar /></li>
 
                         </ul>
-                        <p>(88)</p>
+                        <p>({rating})</p>
                     </Flex>
                 </div>
             </div>
