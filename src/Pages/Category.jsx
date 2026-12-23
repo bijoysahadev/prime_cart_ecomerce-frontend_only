@@ -13,6 +13,7 @@ const Category = () => {
  console.log(apidata);
  
 
+//  useffect call
   useEffect(()=>{
 fetch('https://dummyjson.com/products')
 .then(res => res.json())
