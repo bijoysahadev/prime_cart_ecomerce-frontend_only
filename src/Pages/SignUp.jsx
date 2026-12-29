@@ -11,7 +11,21 @@ import { Link, useNavigate } from 'react-router-dom'
 import { FaRegEye } from "react-icons/fa";
 import { FaRegEyeSlash } from "react-icons/fa";
 import { signInWithPopup, GoogleAuthProvider,sendEmailVerification } from "firebase/auth";
+
+import { FiHome, FiChevronRight } from 'react-icons/fi'
+import { useSelector } from 'react-redux'
 const SignUp = () => {
+
+
+  let data2=useSelector((state)=>state.BreadCrumbSlice.currentValue)
+ 
+  
+  let data1=useSelector((state)=>(state.BreadCrumbSlice.previousValue)
+ 
+  )
+
+ 
+  
   const auth = getAuth()
   
 const provider = new GoogleAuthProvider();
@@ -134,6 +148,29 @@ const provider = new GoogleAuthProvider();
   return (
     <section className='py-[150px]' >
       <Container>
+
+
+
+
+          <nav aria-label="breadcrumb" className="mb-8">
+      <ol className="flex items-center gap-x-2 text-[14px]">
+        <li>
+          <Link to="/" className="flex items-center gap-x-2 text-black/50 transition hover:text-[#00662F]">
+            <FiHome />
+            {data1}
+          </Link>
+        </li>
+
+        <li className="text-black/30">
+          <FiChevronRight />
+        </li>
+
+        <li aria-current="page" className="font-medium text-black">
+          {data2}
+        </li>
+      </ol>
+    </nav>
+      
         <Flex className={`gap-[60px]`} >
           <div className='w-1/2  ' >
 

@@ -10,7 +10,7 @@ import Button from '../Componets/Button'
 const Category = () => {
   let [apidata,setApidata]=useState([])
   let [show,setShow]=useState(4)
- console.log(apidata);
+//  console.log(apidata);
  
 
 //  useffect call

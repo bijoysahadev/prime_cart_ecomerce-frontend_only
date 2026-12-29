@@ -8,6 +8,8 @@ import Login from './Pages/Login'
 import SignUp from './Pages/SignUp'
 import RootLayout from './Layout/RootLayout'
 import ErrorPPage from './Pages/ErrorPPage'
+import Deals from './Pages/Deals'
+import Shop from './Pages/Shop'
 const App = () => {
   return (
     <div className='' >
@@ -20,6 +22,8 @@ const App = () => {
         <Route  path='/contact' element={<ContactUs/>} />
         <Route  path='/login' element={<Login/>} />
         <Route  path='/sign' element={<SignUp/>} />
+        <Route  path='/deals' element={<Deals/>} />
+        <Route  path='/shop' element={<Shop/>} />
         <Route  path='/*' element={<ErrorPPage/>} />
     </Route>
       </Routes>
