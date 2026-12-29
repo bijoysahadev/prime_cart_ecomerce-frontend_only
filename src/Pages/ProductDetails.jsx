@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Container from '../Componets/Container'
 import Flex from '../Componets/Flex'
 import { FiHome, FiChevronRight } from 'react-icons/fi'
@@ -8,12 +8,21 @@ import SubHeading from '../Componets/SubHeading'
 import Card from '../Componets/Card'
 import PaginatedItems from '../Componets/PaginatedItems'
 const ProductDetails = () => {
+
+let [show,setShow]=useState(6)
+
+     let handleSelect=(e)=>{
+   setShow(e.target.value);
+    
+
+  }
     let data2=useSelector((state)=>state.BreadCrumbSlice.currentValue)
  
   
   let data1=useSelector((state)=>(state.BreadCrumbSlice.previousValue)
  
   )
+ 
   return (
    <>
    <section className='py-[150px]' >
@@ -53,10 +62,19 @@ const ProductDetails = () => {
           
           </div>
         <div className='w-9/12 ' >
-        
+         <div className='flex justify-end items-center mb-8 ' >
+            <label htmlFor="
+            ">Show:</label>
+            <select  onChange={handleSelect} className='ml-4 py-1 px-4 border border-green-950 rounded-[5px]' >
+                <option    value={`6`} >6</option>
+                <option   value={`9`} >9</option>
+                <option    value={`12`} >12</option>
+                <option    value={`15`} >15</option>
+            </select>
+         </div>
       <Flex className={`flex-wrap items-center justify-between gap-4`} >
         
-         <PaginatedItems itemsPerPage={6} />,
+         <PaginatedItems itemsPerPage={show} />
       </Flex>
         </div>
         
