@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import SubHeading from '../Componets/SubHeading'
 import Card from '../Componets/Card'
+import PaginatedItems from '../Componets/PaginatedItems'
 const ProductDetails = () => {
     let data2=useSelector((state)=>state.BreadCrumbSlice.currentValue)
  
@@ -54,16 +55,11 @@ const ProductDetails = () => {
         <div className='w-9/12 ' >
         
       <Flex className={`flex-wrap items-center justify-between gap-4`} >
-          <Card/>
-        <Card/>
-        <Card/>
-        <Card/>
-        <Card/>
-        <Card/>
-        <Card/>
-        <Card/>
+        
+         <PaginatedItems itemsPerPage={6} />,
       </Flex>
         </div>
+        
       </Flex>
       
     </Container>
