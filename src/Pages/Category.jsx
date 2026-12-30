@@ -28,7 +28,7 @@ fetch('https://dummyjson.com/products')
 <Flex className={`items-center justify-center gap-3 flex-wrap`} >
           {
   apidata.slice(0,show).map((item,index)=>(
-    <Card  key={index} title={item.title}  image={item.thumbnail} sellprice={item.discountPercentage}  regularprice={item.price} badge={item.rating}  rating={item.rating} />
+    <Card  id={item.id} key={index} title={item.title}  image={item.thumbnail} sellprice={item.discountPercentage}  regularprice={item.price} badge={item.rating}  rating={item.rating} />
   ))
         }
        

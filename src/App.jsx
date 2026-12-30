@@ -27,7 +27,7 @@ const App = () => {
         <Route  path='/deals' element={<Deals/>} />
         <Route  path='/shop' element={<Shop/>} />
         <Route  path='/productdetail' element={<ProductDetails/>} />
-        <Route  path='/productpage' element={<ProductPage/>} />
+        <Route  path='/productpage/:id' element={<ProductPage/>} />
         <Route  path='/*' element={<ErrorPPage/>} />
     </Route>
       </Routes>

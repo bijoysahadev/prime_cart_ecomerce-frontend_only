@@ -5,9 +5,12 @@ import { CiHeart } from "react-icons/ci";
 import { FaRegEye } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
 import Flex from './Flex';
+import { Link } from 'react-router-dom';
 
-const Card = ({badge,image,sellprice,regularprice,title,rating}) => {
+const Card = ({id,badge,image,sellprice,regularprice,title,rating}) => {
     return (
+      <>
+      <Link to={`/productpage/${id}`} >
         <div className=' w-[270px]  group  bg-[#F5F5F5] ' >
             <div className=' overflow-hidden rounded-[4px]  relative flex items-center justify-center w-[270px] h-[250px] ' >
                 <Image src={image} />
@@ -39,6 +42,9 @@ const Card = ({badge,image,sellprice,regularprice,title,rating}) => {
             </div>
 
         </div>
+      </Link>
+      
+      </>
     )
 }
 

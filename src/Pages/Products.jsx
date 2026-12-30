@@ -30,7 +30,7 @@ const Products = () => {
  {
   apidata.slice(0,show).map((item,index)=>(
     <div>
-      <Card  rating={item.rating.rate} title={item.title} image={item.image} sellprice={item.price} regularprice={item.price} badge={item.badge} />
+      <Card   id={item.id} rating={item.rating.rate} title={item.title} image={item.image} sellprice={item.price} regularprice={item.price} badge={item.badge} />
     </div>
   ))
 } 
