@@ -10,10 +10,12 @@ import { Link } from 'react-router-dom';
 const Card = ({id,badge,image,sellprice,regularprice,title,rating}) => {
     return (
       <>
-      <Link to={`/productpage/${id}`} >
-        <div className=' w-[270px]  group  bg-[#F5F5F5] ' >
+             <div className=' w-[270px]  group  bg-[#F5F5F5] ' >
             <div className=' overflow-hidden rounded-[4px]  relative flex items-center justify-center w-[270px] h-[250px] ' >
-                <Image src={image} />
+                <Link to={`/productpage/${id}`} >
+                  <Image src={image} />
+                </Link>
+              
                 <p className='absolute top-4 left-4 bg-green-800 py-1 px-3 rounded-[4px] text-white text-xs ' >-40%</p>
                 <li className=' absolute top-5 right-3 list-none bg-white w-[34px] h-[34px] rounded-full flex items-center justify-center' ><CiHeart className='text-base' /></li>
                 <li className=' absolute top-15 right-3 list-none bg-white w-[40px] h-[40px] rounded-full flex items-center justify-center' ><FaRegEye className='text-base' /></li>
@@ -24,7 +26,10 @@ const Card = ({id,badge,image,sellprice,regularprice,title,rating}) => {
             </div>
             <div className='-[270px] ' >
                 <div>
-                    <h3 className=' text-black text-base font-medium' >{title}</h3>
+                    <Link to={`/productpage/${id}`} >
+                      <h3 className=' text-black text-base font-medium' >{title}</h3>
+                    </Link>
+                  
                     <p className=' text-green-800 text-base font-medium' >${regularprice} <del className='text-green-800'><span className='text-black' >${sellprice}</span></del> </p>
 
                     <Flex className={`items-center gap-3 `} >
@@ -42,7 +47,7 @@ const Card = ({id,badge,image,sellprice,regularprice,title,rating}) => {
             </div>
 
         </div>
-      </Link>
+    
       
       </>
     )
