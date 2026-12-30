@@ -11,6 +11,8 @@ import { FaStar } from 'react-icons/fa'
 import { CiStar } from 'react-icons/ci'
 import Button from '../Componets/Button'
 import { FiTruck, FiRefreshCw } from 'react-icons/fi'
+import SubHeading from '../Componets/SubHeading'
+import Card from '../Componets/Card'
 const ProductPage = () => {
     return (
         <>
@@ -37,7 +39,7 @@ const ProductPage = () => {
                         </div>
                         <div className='w-5/12 ' >
                             <h2 className='font-bold text-[24px] text-black leading-[3px]' >Havic HV G-92 Gamepad</h2>
-
+{/* star */}
                             <div className='flex  gap-4 items-center mt-8' >
                                 <FaStar className='text-yellow-500
          ' />
@@ -54,7 +56,8 @@ const ProductPage = () => {
                                 <span className='text-gray-300'>|</span>
                                 <span className='text-[#00FF66]'>In Stock</span>
                             </div>
-
+                            {/* star */}
+{/* paragraph */}
                             <div>
                                 <p className='text-[24px] text-black mt-4'>$192.00</p>
 
@@ -63,11 +66,13 @@ const ProductPage = () => {
                                     for easy bubble free install &amp; mess free removal Pressure sensitive.
                                 </p>
                             </div>
+                            {/* paragraph */}
                             <div className='flex items-center gap-3 mt-6'>
                                 <span className='text-[20px] mr-2'>Colours:</span>
                                 <div className='w-[25px] h-[25px] rounded-full bg-red-600 border hover:border-black duration-300 ' ></div>
                                 <div className='w-[25px] h-[25px] rounded-full bg-green-600 ' ></div>
                             </div>
+                            {/* size comparsion button */}
                             <div className='flex items-center gap-4 mt-6'>
                                 <span className='text-[20px] mr-2'>Size:</span>
                                 <div>
@@ -126,6 +131,18 @@ const ProductPage = () => {
 </div>
                         </div>
                     </Flex>
+
+{/* card start */}
+                  <div>
+                      <SubHeading text={`Related Item`}  className={`my-6`} />
+                      <Flex className={`flex-wrap items-center justify-between`} >
+                        <Card/>
+                        <Card/>
+                        <Card/>
+                        <Card/>
+                      </Flex>
+                  </div>
+                  {/* card end */}
                 </Container>
             </section>
         </>
