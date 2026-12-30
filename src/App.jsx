@@ -11,6 +11,7 @@ import ErrorPPage from './Pages/ErrorPPage'
 import Deals from './Pages/Deals'
 import Shop from './Pages/Shop'
 import ProductDetails from './Pages/ProductDetails'
+import ProductPage from './Pages/ProductPage'
 const App = () => {
   return (
     <div className='' >
@@ -26,6 +27,7 @@ const App = () => {
         <Route  path='/deals' element={<Deals/>} />
         <Route  path='/shop' element={<Shop/>} />
         <Route  path='/productdetail' element={<ProductDetails/>} />
+        <Route  path='/productpage' element={<ProductPage/>} />
         <Route  path='/*' element={<ErrorPPage/>} />
     </Route>
       </Routes>
