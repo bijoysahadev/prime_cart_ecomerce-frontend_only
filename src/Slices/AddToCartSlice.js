@@ -36,11 +36,23 @@ console.log(action.payload);
        }
     }
    })
+  },
+  deleteAddToCart:(state,action)=>{
+    //  console.log(state.cartvalue);
+    //  console.log(action.payload);
+      state.cartvalue.map((item,index)=>{
+    if(item.title===action.payload.title) {
+    //    console.log(index);
+       state.cartvalue.splice(index,1)
+       
+    }
+   })
+
   }
   }
 
 })
 
-export const { AddToCart,incrementaddtocart,decrementaddtocart  } = AddToCartSlice.actions
+export const { AddToCart,incrementaddtocart,decrementaddtocart,deleteAddToCart  } = AddToCartSlice.actions
 
 export default AddToCartSlice.reducer

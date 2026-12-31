@@ -13,7 +13,7 @@ import Container from './Container'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { addBreadCrumb } from '../Slices/BreadCrumbSlice'
-import { AddToCart, decrementaddtocart, incrementaddtocart } from '../Slices/AddToCartSlice'
+import { AddToCart, decrementaddtocart, deleteAddToCart, incrementaddtocart } from '../Slices/AddToCartSlice'
 
 const Navbar = () => {
   const [isCartOpen, setIsCartOpen] = useState(false)
@@ -37,6 +37,12 @@ const Navbar = () => {
   dispatch(decrementaddtocart(item))
     
   }
+let handleDelete=(item)=>{
+  // console.log("deleted");
+  dispatch(deleteAddToCart(item))
+  
+}
+
 const totalItems = data.reduce((total, item) => total + item.quanity, 0)
 const subtotal = data.reduce((total, item) => total + item.price * item.quanity, 0)
   return (
@@ -127,7 +133,7 @@ const subtotal = data.reduce((total, item) => total + item.price * item.quanity,
                       <h3 className='font-semibold text-gray-900'>{item.title}</h3>
                       {/* <p className='text-xs text-gray-500 font-mono mt-0.5'>Size: M • Olive</p> */}
                     </div>
-                    <button className='text-gray-400 hover:text-red-500 duration-200 cursor-pointer'>
+                    <button onClick={()=>handleDelete(item)} className='text-gray-400 hover:text-red-500 duration-200 cursor-pointer'>
                       <RiDeleteBinLine size={18} />
                     </button>
                   </div>
