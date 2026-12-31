@@ -11,12 +11,15 @@ import {
 } from "@remixicon/react"
 import Container from './Container'
 import { Link } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { addBreadCrumb } from '../Slices/BreadCrumbSlice'
+import { AddToCart, decrementaddtocart, incrementaddtocart } from '../Slices/AddToCartSlice'
 
 const Navbar = () => {
   const [isCartOpen, setIsCartOpen] = useState(false)
   let dispatch = useDispatch()
+  let data=useSelector(state=>(state.AddToCart.cartvalue))
+// console.log(data);
 
   let handleBreadCrumb = (name) => {
     dispatch(addBreadCrumb(name))
@@ -25,7 +28,17 @@ const Navbar = () => {
   let handleCart = () => {
     setIsCartOpen(!isCartOpen)
   }
-
+  let handleIncrement=(item)=>{
+    // console.log(item);
+    dispatch(incrementaddtocart(item))
+    
+  }
+  let handleDecrement=(item)=>{
+  dispatch(decrementaddtocart(item))
+    
+  }
+const totalItems = data.reduce((total, item) => total + item.quanity, 0)
+const subtotal = data.reduce((total, item) => total + item.price * item.quanity, 0)
   return (
     <nav className='relative'>
       <Container>
@@ -63,13 +76,16 @@ const Navbar = () => {
             className='fixed inset-0 bg-black/40 z-40'
           ></div>
 
+         
+
           {/* Cart Panel */}
           <div className='fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col'>
             {/* Header */}
             <div className='flex items-center justify-between p-6 border-b border-gray-200'>
               <h2 className='text-xl font-bold flex items-center gap-2'>
                 <RiShoppingBagLine size={22} className='text-green-800' />
-                Your Cart <span className='text-sm font-normal text-gray-500'>(2 items)</span>
+                {/* quatity */}
+              Your Cart <span className='text-sm font-normal text-gray-500'>({totalItems} items)</span>
               </h2>
               <button
                 onClick={handleCart}
@@ -79,22 +95,37 @@ const Navbar = () => {
               </button>
             </div>
 
+
+            {/* card header */}
+
             {/* Cart Items List */}
             <div className='flex-1 overflow-y-auto p-6 space-y-5'>
+
+
+
+
               {/* Single Cart Item (Duplicate/map this later) */}
-              <div className='flex gap-4 border-b border-gray-100 pb-5'>
+
+
+
+
+          {
+            data.map((item)=>(
+                  <div  key={item.id} className='flex gap-4 border-b border-gray-100 pb-5'>
                 <div className='w-20 h-24 bg-gray-100 rounded-lg overflow-hidden shrink-0'>
+                  {/* image for cart */}
                   <img
-                    src='https://via.placeholder.com/150'
+                    src={item.image}
                     alt='Product'
                     className='w-full h-full object-cover'
                   />
                 </div>
                 <div className='flex-1 flex flex-col justify-between'>
                   <div className='flex justify-between items-start gap-2'>
+                    {/* cart title */}
                     <div>
-                      <h3 className='font-semibold text-gray-900'>Green Overshirt Jacket</h3>
-                      <p className='text-xs text-gray-500 font-mono mt-0.5'>Size: M • Olive</p>
+                      <h3 className='font-semibold text-gray-900'>{item.title}</h3>
+                      {/* <p className='text-xs text-gray-500 font-mono mt-0.5'>Size: M • Olive</p> */}
                     </div>
                     <button className='text-gray-400 hover:text-red-500 duration-200 cursor-pointer'>
                       <RiDeleteBinLine size={18} />
@@ -104,53 +135,26 @@ const Navbar = () => {
                   <div className='flex items-center justify-between mt-3'>
                     {/* Quantity Control */}
                     <div className='flex items-center border border-gray-300 rounded-full'>
-                      <button className='px-2.5 py-1 hover:bg-gray-100 rounded-l-full cursor-pointer'>
-                        <RiSubtractLine size={14} />
+                      {/* addincrement button */}
+                      <button onClick={()=>handleDecrement(item)} className='px-2.5 py-1 hover:bg-gray-100 rounded-l-full cursor-pointer'>
+                        <RiSubtractLine  size={14} />
                       </button>
-                      <span className='px-2 text-sm font-mono'>1</span>
-                      <button className='px-2.5 py-1 hover:bg-gray-100 rounded-r-full cursor-pointer'>
-                        <RiAddLine size={14} />
+
+                      <span className='px-2 text-sm font-mono'>{item.quanity}</span>
+                      {/* decrement button */}
+                      <button  onClick={()=>handleIncrement(item)}  className='px-2.5 py-1 hover:bg-gray-100 rounded-r-full cursor-pointer'>
+                      <RiAddLine   size={14} />
                       </button>
                     </div>
-                    <p className='font-bold text-green-800'>$49.00</p>
+                    <p className='font-bold text-green-800'>${item.price}</p>
                   </div>
                 </div>
               </div>
+            ))
+          }
+              {/*  */}
 
-              {/* Second Sample Item */}
-              <div className='flex gap-4 border-b border-gray-100 pb-5'>
-                <div className='w-20 h-24 bg-gray-100 rounded-lg overflow-hidden shrink-0'>
-                  <img
-                    src='https://via.placeholder.com/150'
-                    alt='Product'
-                    className='w-full h-full object-cover'
-                  />
-                </div>
-                <div className='flex-1 flex flex-col justify-between'>
-                  <div className='flex justify-between items-start gap-2'>
-                    <div>
-                      <h3 className='font-semibold text-gray-900'>Classic Sunglasses</h3>
-                      <p className='text-xs text-gray-500 font-mono mt-0.5'>Black Frame</p>
-                    </div>
-                    <button className='text-gray-400 hover:text-red-500 duration-200 cursor-pointer'>
-                      <RiDeleteBinLine size={18} />
-                    </button>
-                  </div>
-
-                  <div className='flex items-center justify-between mt-3'>
-                    <div className='flex items-center border border-gray-300 rounded-full'>
-                      <button className='px-2.5 py-1 hover:bg-gray-100 rounded-l-full cursor-pointer'>
-                        <RiSubtractLine size={14} />
-                      </button>
-                      <span className='px-2 text-sm font-mono'>1</span>
-                      <button className='px-2.5 py-1 hover:bg-gray-100 rounded-r-full cursor-pointer'>
-                        <RiAddLine size={14} />
-                      </button>
-                    </div>
-                    <p className='font-bold text-green-800'>$25.00</p>
-                  </div>
-                </div>
-              </div>
+             
             </div>
 
             {/* Footer / Subtotal & Actions */}
@@ -161,7 +165,7 @@ const Navbar = () => {
               </div>
               <div className='flex items-center justify-between text-lg font-bold'>
                 <span>Subtotal</span>
-                <span className='text-green-800'>$74.00</span>
+               <span className='text-green-800'>${subtotal.toFixed(2)}</span>
               </div>
               <div className='flex flex-col gap-2.5 pt-1'>
                 <Link

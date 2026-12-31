@@ -6,8 +6,21 @@ import { FaRegEye } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
 import Flex from './Flex';
 import { Link } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { AddToCart } from '../Slices/AddToCartSlice';
 
 const Card = ({id,badge,image,sellprice,regularprice,title,rating}) => {
+let dispatch=useDispatch()
+
+    let handleAddToCart=()=>{
+        console.log("Add to cart");
+        dispatch(AddToCart({
+            title:title,
+            image:image,
+            quanity:1,
+            price:sellprice
+        }))
+    }
     return (
       <>
              <div className=' w-[270px]  group  bg-[#F5F5F5] ' >
@@ -20,7 +33,7 @@ const Card = ({id,badge,image,sellprice,regularprice,title,rating}) => {
                 <li className=' absolute top-5 right-3 list-none bg-white w-[34px] h-[34px] rounded-full flex items-center justify-center' ><CiHeart className='text-base' /></li>
                 <li className=' absolute top-15 right-3 list-none bg-white w-[40px] h-[40px] rounded-full flex items-center justify-center' ><FaRegEye className='text-base' /></li>
 
-                <div className='bg-black rounded-b cursor-pointer text-center text-white py-2 w-full absolute  group-hover:bottom-0  duration-300 -bottom-[50px] left-0' ><p className='text-[16px] text-white font-medium text-center' >Add to Cart</p></div>
+                <div   onClick={handleAddToCart} className='bg-black rounded-b cursor-pointer text-center text-white py-2 w-full absolute  group-hover:bottom-0  duration-300 -bottom-[50px] left-0' ><p className='text-[16px] text-white font-medium text-center' >Add to Cart</p></div>
 
 
             </div>
