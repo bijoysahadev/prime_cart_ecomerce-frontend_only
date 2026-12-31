@@ -1,9 +1,30 @@
 import { createSlice } from '@reduxjs/toolkit'
 
+
+
+
+const loadCartFromStorage = () => {
+  try {
+    const saved = localStorage.getItem('addtocart')
+    if (!saved) return []
+    const parsed = JSON.parse(saved)
+    // Guard against old/corrupted data like the { type, payload } action object
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+const saveCartToStorage = (cart) => {
+  try {
+    localStorage.setItem('addtocart', JSON.stringify(cart))
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
 export const AddToCartSlice = createSlice({
   name: 'Cart',
   initialState: {
-   cartvalue:[]
+   cartvalue:loadCartFromStorage()
   },
   reducers: {
     AddToCart: (state,action) => {
@@ -17,6 +38,7 @@ export const AddToCartSlice = createSlice({
       }
       else{
          state.cartvalue.push(action.payload)
+         saveCartToStorage(state.cartvalue)
       }
     },
      incrementaddtocart:(state,action)=>{
@@ -26,6 +48,7 @@ console.log(action.payload);
         item.quanity+=1
     }
    })
+   saveCartToStorage(state.cartvalue)
   },
      decrementaddtocart:(state,action)=>{
 console.log(action.payload);
@@ -36,6 +59,7 @@ console.log(action.payload);
        }
     }
    })
+   saveCartToStorage(state.cartvalue)
   },
   deleteAddToCart:(state,action)=>{
     //  console.log(state.cartvalue);
@@ -47,7 +71,7 @@ console.log(action.payload);
        
     }
    })
-
+saveCartToStorage(state.cartvalue)
   }
   }
 

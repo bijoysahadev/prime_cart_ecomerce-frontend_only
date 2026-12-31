@@ -42,7 +42,7 @@ let handleDelete=(item)=>{
   dispatch(deleteAddToCart(item))
   
 }
-
+const cartItems = Array.isArray(data) ? data : []
 const totalItems = data.reduce((total, item) => total + item.quanity, 0)
 const subtotal = data.reduce((total, item) => total + item.price * item.quanity, 0)
   return (

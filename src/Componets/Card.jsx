@@ -12,15 +12,16 @@ import { AddToCart } from '../Slices/AddToCartSlice';
 const Card = ({id,badge,image,sellprice,regularprice,title,rating}) => {
 let dispatch=useDispatch()
 
-    let handleAddToCart=()=>{
-        console.log("Add to cart");
-        dispatch(AddToCart({
-            title:title,
-            image:image,
-            quanity:1,
-            price:sellprice
+   
+        let handleAddToCart = () => {
+       dispatch(AddToCart({
+            id,
+            title,
+            image,
+            quanity: 1,
+            price: sellprice
         }))
-    }
+         }
     return (
       <>
              <div className=' w-[270px]  group  bg-[#F5F5F5] ' >
