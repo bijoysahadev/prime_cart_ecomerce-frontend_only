@@ -29,8 +29,8 @@ export const AddToCartSlice = createSlice({
   reducers: {
     AddToCart: (state,action) => {
    
-//    console.log(state.cartvalue);
-//    console.log(action.payload);
+  //  console.log(state.cartvalue);
+  //  console.log(action.payload);
    
     let data= state.cartvalue.find(item=>item.title===action.payload.title)
       if(data) {

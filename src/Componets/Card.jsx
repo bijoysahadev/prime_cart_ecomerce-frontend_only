@@ -12,7 +12,7 @@ import { AddToCart } from '../Slices/AddToCartSlice';
 const Card = ({id,badge,image,sellprice,regularprice,title,rating}) => {
 let dispatch=useDispatch()
 
-   
+//    let handleaddtocart
         let handleAddToCart = () => {
        dispatch(AddToCart({
             id,
